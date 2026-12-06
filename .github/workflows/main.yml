@@ -1,0 +1,47 @@
+name: Construir app de Windows
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Instalar dependencias
+        run: pip install -r backend/requirements.txt pyinstaller
+
+      - name: Construir el .exe
+        run: pyinstaller MC-Assistant.spec --noconfirm
+
+      - name: Empaquetar
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path dist/MC-Assistant | Out-Null
+          Move-Item dist/MC-Assistant.exe dist/MC-Assistant/
+          Copy-Item .env.example dist/MC-Assistant/.env.example
+          Copy-Item README.md dist/MC-Assistant/
+          Compress-Archive -Path dist/MC-Assistant -DestinationPath MC-Assistant-windows.zip
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: MC-Assistant-windows
+          path: MC-Assistant-windows.zip
+
+      - name: Publicar Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: MC-Assistant-windows.zip
