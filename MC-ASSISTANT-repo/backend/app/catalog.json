@@ -1,0 +1,11 @@
+[
+  {
+    "id": "nemotron-3-nano-4b",
+    "name": "Nemotron 3 Nano 4B (Q4_K_M)",
+    "ollama_tag": "hf.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF:Q4_K_M",
+    "estimated_gb": 3,
+    "estimated": true,
+    "license": "NVIDIA Nemotron Open Model License (léela antes de distribuir)",
+    "capabilities": ["texto"]
+  }
+]

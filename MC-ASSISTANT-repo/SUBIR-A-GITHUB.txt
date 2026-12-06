@@ -1,0 +1,8 @@
+COMO SUBIR ESTE PROYECTO A GITHUB
+1. Descomprime este ZIP en una carpeta de tu PC.
+2. Abre esa carpeta: debes ver backend, frontend, launcher.py, MC-Assistant.spec, README.md...
+3. En GitHub (tu repo) > Add file > Upload files.
+4. Selecciona TODO lo que hay dentro de la carpeta (Ctrl+A) y arrastralo. No arrastres la carpeta contenedora.
+5. Commit changes.
+6. Actions > Construir app de Windows > Run workflow.
+Revisa que en la raiz del repo se vea backend/ (con requirements.txt adentro).
